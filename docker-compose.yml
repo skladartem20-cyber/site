@@ -1,0 +1,15 @@
+services:
+  spacexten:
+    build: .
+    container_name: spacexten
+    ports:
+      - "3000:3000"
+    environment:
+      # Пароль для входа в админ-панель (/admin). Измените при необходимости.
+      ADMIN_PASSWORD: "adminsp246810"
+    volumes:
+      # Данные сайта (карточки, контакты, тексты) — сохраняются между перезапусками
+      - ./data:/app/data
+      # Загруженные файлы (фото, PDF, изображение шапки)
+      - ./uploads:/app/uploads
+    restart: unless-stopped
